@@ -49,7 +49,6 @@ class _DetailScreenState extends State<DetailScreen> {
     );
   }
 
-  /// 🔹 Header Section
   Widget _buildHeader() {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -100,7 +99,6 @@ class _DetailScreenState extends State<DetailScreen> {
     );
   }
 
-  /// 🔹 Owner Info Section
   Widget _buildTopSection() {
     return Row(
       children: [
@@ -137,7 +135,6 @@ class _DetailScreenState extends State<DetailScreen> {
     );
   }
 
-  /// 🔹 Property Description Section
   Widget _buildDescriptionSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -197,7 +194,6 @@ class _DetailScreenState extends State<DetailScreen> {
     );
   }
 
-  /// 🔹 Price + Button Section
   Widget _buildPriceSection() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

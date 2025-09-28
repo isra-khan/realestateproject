@@ -11,11 +11,11 @@ class SignupScreen extends StatefulWidget {
 }
 
 class _SignUpScreenState extends State<SignupScreen> {
-  TextEditingController emailController = TextEditingController();
+  final TextEditingController nameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
-  TextEditingController passwordController = TextEditingController();
-
-  bool? isRememeber = false;
+  bool? isRemember = false;
   bool? isVisible = false;
 
   @override
@@ -23,119 +23,147 @@ class _SignUpScreenState extends State<SignupScreen> {
     return Scaffold(
       backgroundColor: ColorConstraint.secondaryColor,
       body: Padding(
-        padding: EdgeInsetsGeometry.symmetric(horizontal: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            CustomTextfield(
-              prefixIcon: Icon(Icons.person),
-              controller: emailController,
-            ),
-            SizedBox(height: 20),
-            CustomTextfield(
-              prefixIcon: Icon(Icons.email),
-              controller: emailController,
-            ),
-            SizedBox(height: 20),
-            CustomTextfield(
-              prefixIcon: Icon(Icons.password),
-              isVisible: isVisible,
-              suffixIcon: IconButton(
-                onPressed: () {
-                  setState(() {
-                    isVisible = isVisible!;
-                  });
-                },
-                icon: Icon(
-                  isVisible == true ? Icons.visibility : Icons.visibility_off,
-                ),
-              ),
-              controller: passwordController,
-            ),
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Checkbox(
-                  value: isRememeber,
-                  fillColor: MaterialStateProperty.resolveWith<Color>((
-                    Set<MaterialState> states,
-                  ) {
-                    if (states.contains(MaterialState.selected)) {
-                      return ColorConstraint
-                          .blueColor; // Fill color when checked
-                    }
-                    return Colors.transparent; // No fill when unchecked
-                  }),
-                  side: BorderSide(
-                    color: ColorConstraint.blueColor,
-                    width: 2,
-                  ), // This controls the unselected border
-                  checkColor:
-                      ColorConstraint.secondaryColor, // Color of the checkmark
-                  onChanged: (value) {
-                    setState(() {
-                      isRememeber = value!;
-                    });
-                  },
-                ),
-
-                Text("Remember Me"),
-              ],
-            ),
-            CustomButton(buttonText: 'Sign In', onPressed: () {}),
-            SizedBox(height: 20),
-            Text(
-              "Forget the Password? ",
-              style: TextStyle(color: ColorConstraint.blueColor),
-            ),
-            SizedBox(height: 20),
-            Text(
-              "or continue with",
-              style: TextStyle(color: ColorConstraint.greyTextColor),
-            ),
-            SizedBox(height: 20),
-
-            Padding(
-              padding: EdgeInsetsGeometry.symmetric(horizontal: 20),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  CustomSocialContainer(socialIcon: Icon(Icons.facebook)),
-                  CustomSocialContainer(socialIcon: Icon(Icons.apple)),
-                  CustomSocialContainer(socialIcon: Icon(Icons.facebook)),
-                ],
-              ),
-            ),
-            Spacer(),
-            GestureDetector(
-              onTap: () {
-                Navigator.pushNamed(context, Routes.login);
-              },
-              child: Align(
-                alignment: AlignmentGeometry.center,
-                child: RichText(
-                  text: TextSpan(
-                    text: "Already have an account? ",
-                    style: TextStyle(
-                      color: ColorConstraint.greyTextColor,
-                    ), // Base style
-                    children: [
-                      TextSpan(
-                        text: 'Login',
-                        style: TextStyle(
-                          color:
-                              ColorConstraint.blueColor, // Make "Signup" blue
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            SizedBox(height: 10),
+            _buildNameField(),
+            const SizedBox(height: 20),
+            _buildEmailField(),
+            const SizedBox(height: 20),
+            _buildPasswordField(),
+            _buildRememberMeCheckbox(),
+            _buildSignupButton(),
+            const SizedBox(height: 20),
+            _buildForgotPasswordText(),
+            const SizedBox(height: 20),
+            _buildOrContinueText(),
+            const SizedBox(height: 20),
+            _buildSocialButtons(),
+            const Spacer(),
+            _buildLoginRedirect(),
+            const SizedBox(height: 10),
           ],
+        ),
+      ),
+    );
+  }
+
+  // ---------------- Widget Methods ---------------- //
+
+  Widget _buildNameField() {
+    return CustomTextfield(
+      prefixIcon: Icon(Icons.person),
+      controller: nameController,
+    );
+  }
+
+  Widget _buildEmailField() {
+    return CustomTextfield(
+      prefixIcon: Icon(Icons.email),
+      controller: emailController,
+    );
+  }
+
+  Widget _buildPasswordField() {
+    return CustomTextfield(
+      prefixIcon: Icon(Icons.password),
+      isVisible: isVisible,
+      controller: passwordController,
+      suffixIcon: IconButton(
+        onPressed: () {
+          setState(() {
+            isVisible = !isVisible!;
+          });
+        },
+        icon: Icon(isVisible == true ? Icons.visibility : Icons.visibility_off),
+      ),
+    );
+  }
+
+  Widget _buildRememberMeCheckbox() {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Checkbox(
+          value: isRemember,
+          fillColor: MaterialStateProperty.resolveWith<Color>((states) {
+            if (states.contains(MaterialState.selected)) {
+              return ColorConstraint.blueColor;
+            }
+            return Colors.transparent;
+          }),
+          side: BorderSide(color: ColorConstraint.blueColor, width: 2),
+          checkColor: ColorConstraint.secondaryColor,
+          onChanged: (value) {
+            setState(() {
+              isRemember = value!;
+            });
+          },
+        ),
+        Text("Remember Me"),
+      ],
+    );
+  }
+
+  Widget _buildSignupButton() {
+    return CustomButton(
+      buttonText: 'Sign Up',
+      onPressed: () {
+        // Handle signup logic here
+      },
+    );
+  }
+
+  Widget _buildForgotPasswordText() {
+    return Text(
+      "Forget the Password?",
+      style: TextStyle(color: ColorConstraint.blueColor),
+    );
+  }
+
+  Widget _buildOrContinueText() {
+    return Text(
+      "or continue with",
+      style: TextStyle(color: ColorConstraint.greyTextColor),
+    );
+  }
+
+  Widget _buildSocialButtons() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          CustomSocialContainer(socialIcon: Icon(Icons.facebook)),
+          CustomSocialContainer(socialIcon: Icon(Icons.apple)),
+          CustomSocialContainer(socialIcon: Icon(Icons.facebook)),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLoginRedirect() {
+    return GestureDetector(
+      onTap: () {
+        Navigator.pushNamed(context, Routes.login);
+      },
+      child: Align(
+        alignment: Alignment.center,
+        child: RichText(
+          text: TextSpan(
+            text: "Already have an account? ",
+            style: TextStyle(color: ColorConstraint.greyTextColor),
+            children: [
+              TextSpan(
+                text: 'Login',
+                style: TextStyle(
+                  color: ColorConstraint.blueColor,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

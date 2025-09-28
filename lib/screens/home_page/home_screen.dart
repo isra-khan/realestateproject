@@ -47,8 +47,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  // --- Widget Methods ---
-
   Widget _buildTopBar() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,

@@ -57,7 +57,6 @@ class CustomHouseCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // 🖼️ Top Image
           ClipRRect(
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(borderRadius),
@@ -71,7 +70,6 @@ class CustomHouseCard extends StatelessWidget {
             ),
           ),
 
-          // 🏠 Content
           Container(
             decoration: BoxDecoration(
               color: bgColor,

@@ -32,7 +32,6 @@ class CustomHorizontalHouseCard extends StatelessWidget {
       ),
       child: Row(
         children: [
-          // 🖼️ Image
           ClipRRect(
             borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(16),
@@ -46,7 +45,6 @@ class CustomHorizontalHouseCard extends StatelessWidget {
             ),
           ),
 
-          // 📄 Content
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
